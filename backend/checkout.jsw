@@ -1,0 +1,21 @@
+import { checkout } from 'wix-ecom-backend';
+
+export async function getCheckout(checkoutId) {
+    try {
+        const retrievedCheckout = await checkout.getCheckout(checkoutId);
+
+        return retrievedCheckout;
+    } catch (error) {
+        console.error('Failed to getCheckout:', error);
+    }
+}
+
+export async function updateCheckout(_id, buyerNote) {
+    try {
+        const updatedCheckout = await checkout.updateCheckout(_id, { buyerNote });
+        console.log('Success! Updated checkout: ', updatedCheckout);
+        return updatedCheckout;
+    } catch (error) {
+        console.error('Failed to updateCheckout:', error);
+    }
+}
